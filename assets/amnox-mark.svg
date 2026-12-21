@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Amnox Auto Clipper">
+  <defs>
+    <linearGradient id="amnox-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d12"/>
+      <stop offset="100%" stop-color="#101720"/>
+    </linearGradient>
+    <linearGradient id="amnox-a" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#dff8ff"/>
+      <stop offset="50%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="100" height="100" rx="28" fill="url(#amnox-bg)"/>
+  <polygon points="50,24 72,73 61,73 50,48 39,73 28,73" fill="url(#amnox-a)"/>
+</svg>

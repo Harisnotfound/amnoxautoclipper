@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090d12">
+<title>Amnox Auto Clipper — One video. Endless moments.</title>
+<meta name="description" content="Turn long-form videos into standout short clips. Find the moments, shape the frame, and style the captions — all from one desktop app for Windows.">
+<link rel="canonical" href="https://amnoxautoclipper.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Amnox Auto Clipper">
+<meta property="og:url" content="https://amnoxautoclipper.com/">
+<meta property="og:title" content="Amnox Auto Clipper — One video. Endless moments.">
+<meta property="og:description" content="Turn long-form videos into standout short clips. Local-first processing, 9:16 / 1:1 / 16:9 output, 3 free trial clips.">
+<meta property="og:image" content="https://amnoxautoclipper.com/assets/screens/app-main.webp">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="600">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Amnox Auto Clipper — One video. Endless moments.">
+<meta name="twitter:description" content="Turn long-form videos into standout short clips. Local-first processing, 9:16 / 1:1 / 16:9 output, 3 free trial clips.">
+<meta name="twitter:image" content="https://amnoxautoclipper.com/assets/screens/app-main.webp">
+<script>(function(){var d=document.documentElement,n=navigator,c=n.connection||{};try{if(matchMedia('(pointer:coarse)').matches||innerWidth<900||c.saveData||/2g/.test(c.effectiveType||'')||(n.deviceMemory&&n.deviceMemory<=2)||(n.hardwareConcurrency&&n.hardwareConcurrency<=2))d.classList.add('lite')}catch(e){}})()</script>
+<link rel="icon" type="image/png" href="assets/amnox-mark.png"><link rel="apple-touch-icon" href="assets/amnox-mark.png">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" onload="this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="image" href="assets/screens/app-main-640.webp" imagesrcset="assets/screens/app-main-640.webp 640w, assets/screens/app-main.webp 1200w" imagesizes="(max-width:960px) 92vw, 700px" fetchpriority="high">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<video class="bg-video" muted loop playsinline preload="none" poster="assets/bg-poster.webp" data-src="amnox-cinematic-bg.mp4" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+<div class="bg-wash" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top"><img src="assets/amnox-mark.png" class="mark" alt="" width="32" height="32"><span>AMNOX<small>Auto Clipper</small></span></a>
+  <nav id="navlinks" aria-label="Main"><a href="#hero">Experience</a><a href="#studio">Studio</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><i class="nav-ind" id="navInd"></i></nav>
+  <div class="nav-actions">
+    <div class="nav-guest-actions" id="navGuestActions">
+      <button type="button" class="nav-signin-link" id="navSignInBtn" data-open-auth="signin">Sign in</button>
+      <button type="button" class="nav-cta magnetic" id="navSignUpBtn" data-open-auth="signup">Sign up - It's FREE</button>
+    </div>
+    <div class="nav-user-wrap" id="navUserWrap" hidden>
+      <button type="button" class="nav-user-pill" id="navUserPill" aria-haspopup="menu" aria-expanded="false">
+        <img id="navUserAvatar" class="nav-user-avatar" alt="" width="24" height="24" referrerpolicy="no-referrer" hidden>
+        <span id="navUserFallback" class="nav-user-fallback" aria-hidden="true">A</span>
+        <span id="navUserEmail" class="nav-user-email"></span>
+        <svg class="nav-user-caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="nav-user-menu" id="navUserMenu" role="menu" hidden>
+        <button type="button" class="nav-user-menu-item" id="navSignOutBtn" role="menuitem">Sign Out</button>
+      </div>
+    </div>
+  </div>
+  <button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="hero-copy">
+    <div class="hero-eyebrow">Local-first desktop clipper for Windows</div>
+    <h1 class="split">ONE VIDEO.<br><span class="grad">ENDLESS MOMENTS.</span></h1>
+    <p class="lead">Turn long-form videos into standout short clips. Find the moments, shape the frame, and style the captions — all from one desktop app.</p>
+    <div class="trial-row"><span class="trial-badge"><b class="mono">3</b> free trial clips</span></div>
+    <div class="actions">
+      <a class="btn primary xl magnetic" href="#waitlist"><b>JOIN EARLY ACCESS</b></a>
+      <a class="btn ghost magnetic" href="#studio"><b>EXPLORE THE EXPERIENCE</b></a>
+    </div>
+    <div class="trust">
+      <div class="trust-item"><span class="dot"></span>Local processing — no upload bottlenecks</div>
+      <div class="trust-item"><span class="dot"></span>9:16 · 1:1 · 16:9 output</div>
+    </div>
+  </div>
+  <div class="hero-stage" id="heroStage">
+    <div class="hero-fx" aria-hidden="true">
+      <div class="fx-in" id="fxIn"><i class="blob bl1"></i><i class="blob bl2"></i><i class="blob bl3"></i></div>
+      <i class="hero-grid"></i>
+      <i class="hero-spot" id="heroSpot"></i>
+      <i class="streak" style="--t:8%;--d:0s"></i>
+      <i class="streak" style="--t:26%;--d:1.1s"></i>
+      <i class="streak" style="--t:44%;--d:2.2s"></i>
+      <i class="streak" style="--t:62%;--d:3.3s"></i>
+      <i class="streak" style="--t:80%;--d:4.4s"></i>
+    </div>
+    <div class="ring r-a"></div><div class="ring r-b"></div>
+    <div class="beam b1"></div><div class="beam b2"></div>
+    <div class="app" id="appCard">
+      <div class="app-bar"><span></span><span></span><span></span><em>Amnox Auto Clipper</em></div>
+      <img src="assets/screens/app-main.webp" srcset="assets/screens/app-main-640.webp 640w, assets/screens/app-main.webp 1200w" sizes="(max-width:960px) 92vw, 700px" alt="Amnox Auto Clipper desktop interface" width="1200" height="600" fetchpriority="high" decoding="async">
+      <div class="sheen"></div>
+    </div>
+    <div class="chip c1"><i></i>Paste a video link</div>
+    <div class="chip c2"><i></i>9:16 · 1:1 · 16:9</div>
+    <div class="chip c3"><i></i>Local Processing</div>
+    <div class="chip c4"><i></i>3 Free Clips</div>
+    <div class="badge"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><path id="bc" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><text><textPath href="#bc">WINDOWS DESKTOP APP ✦ 3 FREE CLIPS TO TRY ✦</textPath></text></svg><img src="assets/amnox-mark.png" class="mark" alt="" width="44" height="44"></div>
+  </div>
+  <div class="scroll-cue">Scroll<i></i></div>
+</section>
+
+<section class="story" id="story" aria-label="From one long video to many clips">
+  <div class="pin">
+    <h2 class="story-title" id="stTitle">A long video.</h2>
+    <div class="stage">
+      <div class="st-video"><span>SOURCE VIDEO · 16:9</span><div class="scan"></div></div>
+      <div class="st-tl"><div class="tl-line"></div><i class="seg s1"></i><i class="seg s2"></i><i class="seg s3"></i></div>
+      <div class="st-clips">
+        <div class="clip k1"><b class="cap clean">Clean</b></div>
+        <div class="clip k2"><b class="cap hl"><mark>Highlighted</mark></b></div>
+        <div class="clip k3"><b class="cap min">minimal</b></div>
+      </div>
+    </div>
+    <p class="story-sub" id="stSub">Scroll to follow the moments.</p>
+  </div>
+</section>
+
+<section class="studio" id="studio" aria-label="Aspect ratio and pipeline studio">
+  <div class="head"><h2 class="split">Aspect ratio &amp; pipeline studio.</h2><p>Switch formats in real time and watch the frame adapt. Four steps, local to your machine.</p></div>
+  <div class="studio-grid">
+    <div class="studio-panel" id="studioPanel">
+      <div class="panel-head"><span class="panel-eyebrow">Output frame</span></div>
+      <div class="frame-wrap">
+        <div class="fr" id="studioFrame"><img id="studioFrameImg" src="assets/frame-916.webp" alt="Amnox clip preview 9:16" width="404" height="724" decoding="async"></div>
+        <div class="fr-label" id="studioFrameLabel">9:16 · Fill</div>
+      </div>
+      <div class="ctrls">
+        <div class="seg-ctl" data-group="format" role="tablist" aria-label="Aspect ratio"><button class="on" data-v="9/16">9:16</button><button data-v="1/1">1:1</button><button data-v="16/9">16:9</button></div>
+        <div class="seg-ctl" data-group="fit" role="tablist" aria-label="Framing mode"><button class="on" data-v="cover">Fill</button><button data-v="contain">Whole video</button></div>
+      </div>
+    </div>
+    <div class="studio-rail">
+      <div class="rail-eyebrow">Four-step pipeline</div>
+      <ol class="pipeline" id="pipeline">
+        <li class="p-step" data-img="assets/screens/app-main.webp" data-img640="assets/screens/app-main-640.webp" data-t="Ingest" data-d="Paste a supported video link into the app."><span class="p-num">01</span><span class="p-txt">Ingest</span></li>
+        <li class="p-step" data-img="assets/screens/app-processing.webp" data-img640="assets/screens/app-processing-640.webp" data-t="Transcript" data-d="Auto-generate captions from the audio track, locally."><span class="p-num">02</span><span class="p-txt">Transcript</span></li>
+        <li class="p-step" data-img="assets/screens/app-captions.webp" data-img640="assets/screens/app-captions-640.webp" data-t="Framing &amp; Captions" data-d="Pick 9:16, 1:1 or 16:9, then style the captions."><span class="p-num">03</span><span class="p-txt">Framing &amp; Captions</span></li>
+        <li class="p-step" data-img="assets/screens/app-results.webp" data-img640="assets/screens/app-results-640.webp" data-t="Local Export" data-d="Render on your computer and review before you publish."><span class="p-num">04</span><span class="p-txt">Local Export</span></li>
+      </ol>
+      <div class="p-media"><div class="shot"><img id="pImg" src="assets/screens/app-main.webp" alt="Amnox Ingest interface" width="1200" height="600" loading="lazy" decoding="async"></div><div class="p-cap"><strong id="pTitle">Ingest</strong><span id="pDesc">Paste a supported video link into the app.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec features" id="features">
+  <div class="head"><h2 class="split">Everything in the toolkit.</h2><p>Eight capabilities of the desktop app, scannable at a glance.</p></div>
+  <div class="bento">
+    <article class="card b-card bento-card"><span class="b-num">01</span><div class="b-icn bento-preview b-link"><em>youtube.com/watch?v=</em><u></u></div><h3>Paste a link</h3><p>Start from a supported YouTube video link.</p></article>
+    <article class="card b-card bento-card"><span class="b-num">02</span><div class="b-icn bento-preview b-bars"><i></i><i></i><i></i><i></i><i></i></div><h3>Choose clip count</h3><p>Decide how many clips you want from one video.</p></article>
+    <article class="card b-card bento-card"><span class="b-num">03</span><div class="b-icn bento-preview b-len"><div class="len-t"><i></i></div></div><h3>Set clip length</h3><p>Pick how long each clip should run.</p></article>
+    <article class="card b-card bento-card"><span class="b-num">04</span><div class="b-icn bento-preview b-fmt"><i style="aspect-ratio:9/16"></i><i style="aspect-ratio:1/1"></i><i style="aspect-ratio:16/9"></i></div><h3>Pick a format</h3><p>9:16 vertical, 1:1 square or 16:9 wide.</p></article>
+    <article class="card b-card bento-card"><span class="b-num">05</span><div class="b-icn bento-preview b-fit"><div class="fit-o"><div class="fit-i"></div></div></div><h3>Fill or whole video</h3><p>Choose how the picture sits inside the frame.</p></article>
+    <article class="card b-card bento-card"><span class="b-num">06</span><div class="b-icn bento-preview b-chips"><b>Clean</b><b>Highlighted</b><b>Minimal</b></div><h3>Style captions</h3><p>Clean, Highlighted or Minimal caption styles.</p></article>
+    <article class="card b-card bento-card"><span class="b-num">07</span><div class="b-icn bento-preview b-pc"><div class="pc-m"><i></i></div></div><h3>On your computer</h3><p>The app interface states processing happens on this computer.</p></article>
+    <article class="card b-card bento-card hot"><span class="b-num">08</span><div class="b-icn bento-preview b-go"><div class="go-b"><i></i></div></div><h3>Generate &amp; review</h3><p>Create your clips and review them before you publish. <strong class="mono">3 free clips</strong> to try.</p></article>
+  </div>
+</section>
+
+<section class="sec product" id="product">
+  <div class="head"><h2 class="split">The real app. Up close.</h2><p>Actual screenshots from Amnox Auto Clipper. Switch views below.</p></div>
+  <div class="showcase" id="showcase">
+    <div class="sc-controls" role="group" aria-label="Preview format, framing and caption style">
+      <div class="sc-ctl-group"><span>Format</span><div class="seg-ctl mini" data-group="scFormat"><button class="on" data-v="9/16">9:16</button><button data-v="1/1">1:1</button><button data-v="16/9">16:9</button></div></div>
+      <div class="sc-ctl-group"><span>Framing</span><div class="seg-ctl mini" data-group="scFrame"><button class="on" data-v="fill">Fill</button><button data-v="whole">Whole</button></div></div>
+      <div class="sc-ctl-group"><span>Captions</span><div class="seg-ctl mini" data-group="scCap"><button class="on" data-v="clean">Clean</button><button data-v="hl">Highlighted</button><button data-v="min">Minimal</button></div></div>
+    </div>
+    <div class="sc-tilt" id="scTilt"><div class="sc-bar"><span></span><span></span><span></span><em id="scLabel">Create clips</em></div>
+    <div class="sc-img"><img id="scImg" src="assets/screens/app-main-640.webp" srcset="assets/screens/app-main-640.webp 640w, assets/screens/app-main.webp 1200w" sizes="(max-width:1100px) 92vw, 1100px" alt="Amnox Auto Clipper create clips screen" width="1200" height="600" loading="lazy" decoding="async"><div class="sc-meta" id="scMeta" hidden></div></div></div>
+    <div class="sc-tabs" role="tablist">
+      <button class="on" data-src="assets/screens/app-main.webp" data-src640="assets/screens/app-main-640.webp" data-l="Create clips">Create clips</button>
+      <button data-src="assets/screens/app-format.webp" data-src640="assets/screens/app-format-640.webp" data-l="Format &amp; framing">Format &amp; framing</button>
+      <button data-src="assets/screens/app-captions.webp" data-src640="assets/screens/app-captions-640.webp" data-l="Caption styles">Caption styles</button>
+      <button data-src="assets/screens/app-processing.webp" data-src640="assets/screens/app-processing-640.webp" data-l="Processing">Processing</button>
+      <button data-src="assets/screens/app-results.webp" data-src640="assets/screens/app-results-640.webp" data-l="Clips ready">Clips ready</button>
+      <button data-src="assets/screens/app-export.webp" data-src640="assets/screens/app-export-640.webp" data-l="Render &amp; export">Render &amp; export</button>
+    </div></div>
+</section>
+
+<section class="sec builder" id="builder">
+  <div class="head"><h2 class="split">Try the options yourself.</h2><p>An interactive demo of the choices you make in the app. The real controls live in the Windows desktop app.</p></div>
+  <div class="bld glass"><div class="bld-ctl">
+    <label>Clips <b id="bC">5</b><input type="range" id="rC" min="1" max="10" value="5"></label>
+    <label>Clip length <b id="bL">45 sec</b><input type="range" id="rL" min="15" max="90" step="15" value="45"></label>
+    <div class="seg-ctl" data-group="bf"><button class="on" data-v="9/16">9:16</button><button data-v="1/1">1:1</button><button data-v="16/9">16:9</button></div>
+    <div class="seg-ctl" data-group="bc"><button class="on" data-v="clean">Clean</button><button data-v="hl">Highlighted</button><button data-v="min">Minimal</button></div></div>
+    <div class="bld-out"><div class="bld-sum" id="bSum"></div><div class="bld-frames" id="bFrames"></div></div></div>
+</section>
+
+<section class="sec how" id="how">
+  <div class="head"><h2 class="split">Three steps to shorts.</h2></div>
+  <div class="steps"><div class="wire"><i></i></div>
+    <div class="step"><span>STEP 01</span><h3>Add your video</h3><p>Paste a supported YouTube link into the desktop app.</p><div class="v-link"><em>youtube.com/watch?v=</em><u></u></div></div>
+    <div class="step"><span>STEP 02</span><h3>Customize your clips</h3><p>Choose clip count, length, format, framing and caption style.</p><div class="v-chips"><b>Clips</b><b>Length</b><b>9:16</b><b>Fill</b><b>Clean</b></div></div>
+    <div class="step"><span>STEP 03</span><h3>Create your shorts</h3><p>Generate your clips and review the results before you publish.</p><div class="v-shorts"><i></i><i></i><i></i><i></i></div></div>
+  </div>
+</section>
+
+<section class="sec pricing" id="pricing">
+  <div class="head"><h2 class="split">Pick your access.</h2><p>Try <strong class="mono">3 free clips</strong>, then choose what works for you.</p></div>
+  <div class="trial-callout"><span class="tc-dot"></span><strong>3 free trial clips</strong> — no credit card. The app lets you try before you choose a plan.</div>
+  <div class="local-badge"><i></i>Local PC (No Credit Drain)</div>
+  <div class="prices">
+    <article class="pc glass" data-plan="weekly" tabindex="0"><div class="pc-tag">Starter</div><h3>Weekly</h3><div class="price">$3<small>/ week</small></div><p>For a quick project or a short creative sprint.</p><a class="btn ghost" data-plan="weekly" href="mailto:support@amnoxautoclipper.com?subject=Amnox%20Weekly%20Plan"><b>Request a weekly quote</b></a></article>
+    <article class="pc glass hot" data-plan="monthly" tabindex="0"><div class="pc-tag">Most popular</div><h3>Monthly</h3><div class="price">$10<small>/ month</small></div><p>More room to build a steady short-form rhythm.</p><a class="btn primary" data-plan="monthly" href="mailto:support@amnoxautoclipper.com?subject=Amnox%20Monthly%20Plan"><b>Request a monthly quote</b></a></article>
+    <article class="pc glass" data-plan="lifetime" tabindex="0"><div class="pc-tag">One-time</div><h3>Lifetime</h3><div class="price">$25<small>/ once</small></div><p>One payment for the lifetime access offer. Confirm terms before purchase.</p><a class="btn ghost" data-plan="lifetime" href="mailto:support@amnoxautoclipper.com?subject=Amnox%20Lifetime%20Plan"><b>Request a lifetime quote</b></a></article>
+  </div>
+  <p class="fine center">Click any plan to write a quotation message. Prices in USD. Live checkout opens once Safepay merchant approval finishes — until then, email <a href="mailto:support@amnoxautoclipper.com">support@amnoxautoclipper.com</a> for availability, license scope and purchase instructions.</p>
+</section>
+
+<section class="sec compare" id="compare" aria-label="Amnox Local vs. Cloud Clippers">
+  <div class="head"><h2 class="split">Local vs. cloud clippers.</h2><p>What changes when your video never leaves your computer.</p></div>
+  <div class="compare-grid">
+    <article class="compare-col local glass">
+      <div class="cc-tag">Amnox Local</div>
+      <ul>
+        <li><i></i>Video stays on your PC — no upload queue</li>
+        <li><i></i>No monthly render-credit limits to track</li>
+        <li><i></i>Rendering speed depends on your own hardware</li>
+        <li><i></i>3 free trial clips, then a flat weekly, monthly or lifetime price</li>
+      </ul>
+    </article>
+    <article class="compare-col cloud glass">
+      <div class="cc-tag">Typical Cloud Clippers</div>
+      <ul>
+        <li><i></i>Upload every source video before clipping starts</li>
+        <li><i></i>Usage-based credits that run out mid-project</li>
+        <li><i></i>Shared server queues can slow down exports</li>
+        <li><i></i>Subscription often scales with watch-time or minutes processed</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="sec pricing-faq" id="pricing-faq" aria-label="Pricing, refunds and license questions">
+  <div class="head"><h2 class="split">Pricing, refunds &amp; licenses.</h2></div>
+  <div class="faq-list compact">
+    <details><summary>What's included in the free trial?</summary><p>3 free trial clips with no credit card required, so you can see the output quality before choosing a plan.</p></details>
+    <details><summary>How does license activation work?</summary><p>Each paid license covers one PC at a time. You can transfer it to another PC after deactivating it on the previous one — see the <a href="/terms">Terms of Use</a> for the full process.</p></details>
+    <details><summary>What's your refund policy?</summary><p>Refund requests are handled per applicable consumer-protection laws and any terms disclosed before purchase. Email <a href="mailto:support@amnoxautoclipper.com">support@amnoxautoclipper.com</a> — details are in the <a href="/terms">Terms of Use</a>.</p></details>
+    <details><summary>When will checkout open?</summary><p>Live checkout opens once Safepay merchant approval finishes. Until then, request a quote by email and we'll confirm availability and payment instructions directly.</p></details>
+  </div>
+</section>
+
+<section class="download" id="waitlist" aria-label="Early access waitlist">
+  <div class="dl-orb"></div>
+  <h2 class="split">YOUR NEXT CLIP<br>STARTS HERE.</h2>
+  <p class="lead center">Bring your long videos. Leave with moments worth sharing.</p>
+  <form class="waitlist-form" id="waitlistForm" novalidate>
+    <label class="sr-only" for="wlEmail">Email address</label>
+    <input id="wlEmail" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+    <button class="btn primary xl magnetic" type="submit" data-burst><b>JOIN EARLY ACCESS</b></button>
+  </form>
+  <p class="fine center" id="wlStatus" aria-live="polite">3 free trial clips · no credit card · we only email you about Amnox access.</p>
+  <div class="actions center-actions">
+    <button type="button" class="btn ghost magnetic" data-open-auth><b>ACCOUNT PORTAL</b></button>
+    <a class="btn ghost magnetic" href="mailto:support@amnoxautoclipper.com?subject=Amnox%20Early%20Access%20Waitlist&amp;body=Hi%20Amnox%20team%2C%0A%0APlease%20add%20me%20to%20the%20early%20access%20waitlist.%0A%0AName%3A%20%0AEmail%3A%20"><b>EMAIL US INSTEAD</b></a>
+  </div>
+</section>
+
+<section class="sec faq" id="faq">
+  <div class="head"><h2 class="split">Good to know.</h2></div>
+  <div class="faq-list">
+    <details><summary>What does Amnox Auto Clipper do?</summary><p>It takes a supported video link and creates short clips based on the options selected in the desktop app.</p></details>
+    <details><summary>Which formats can I choose?</summary><p>9:16 vertical, 1:1 square and 16:9 wide.</p></details>
+    <details><summary>Can I try it before paying?</summary><p>The app currently offers 3 free trial clips. Confirm trial availability and conditions in the app.</p></details>
+    <details><summary>Does Amnox upload my videos?</summary><p>The app interface states that processing happens on your computer. Read the <a href="/privacy">Privacy Policy</a> for important details and limitations.</p></details>
+    <details><summary>How do I purchase a license?</summary><p>Email support@amnoxautoclipper.com or message @amnoxautoclipper on Instagram for availability, license terms and payment instructions.</p></details>
+    <details><summary>Can I clip any YouTube video?</summary><p>Only use videos you own or have permission to download and edit. Platform terms, copyright rules and local laws may apply.</p></details>
+    <details><summary>How do I get access?</summary><p>Amnox Auto Clipper is rolling out through early access. Join the <a href="#waitlist">waitlist</a> or email support@amnoxautoclipper.com and we will send you access details.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="f-main"><a class="brand" href="#top"><img src="assets/amnox-mark.png" class="mark" alt="" width="32" height="32"><span>AMNOX<small>Auto Clipper</small></span></a>
+    <div class="f-links"><a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a><a href="https://ig.me/m/amnoxautoclipper" target="_blank" rel="noopener">Instagram @amnoxautoclipper</a><a href="mailto:hello@amnoxautoclipper.com">hello@amnoxautoclipper.com</a></div></div>
+  <div class="f-bot"><span>© <span id="year">2026</span> Amnox Auto Clipper. All rights reserved.</span><span>Developed by Haris</span></div>
+</footer>
+
+<div class="modal" id="quote" role="dialog" aria-modal="true" aria-labelledby="qTitle" aria-hidden="true"><div class="m-back" data-close></div>
+<div class="m-card"><button class="m-x" data-close aria-label="Close">×</button><h3 id="qTitle">Request a quotation</h3><p class="fine">Choose a plan, edit the message, then send it by email or Instagram.</p>
+<div class="seg-ctl" id="qPlans"><button data-plan="weekly">Weekly $3</button><button data-plan="monthly">Monthly $10</button><button data-plan="lifetime">Lifetime $25</button></div>
+<div class="m-row"><label>Your name<input id="qName" autocomplete="name"></label><label>Your email<input id="qEmail" type="email" autocomplete="email"></label></div>
+<label>Message<textarea id="qBody" rows="9"></textarea></label>
+<div class="m-actions"><a class="btn primary" id="qMail" href="#"><b>Send by email</b></a><a class="btn ghost" id="qIG" href="https://ig.me/m/amnoxautoclipper" target="_blank" rel="noopener"><b>Message on Instagram</b></a><button class="btn ghost" id="qCopy" type="button"><b>Copy message</b></button></div>
+<p class="fine" id="qNote">“Send by email” opens your email app with this message ready. This website does not process payments.</p></div></div>
+
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" aria-hidden="true">
+  <div class="m-back" id="authModalBackdrop"></div>
+  <div class="m-card auth-modal-card">
+    <button type="button" class="m-x" id="authModalClose" aria-label="Close">×</button>
+    <div class="auth-modal-head">
+      <h3 id="authModalTitle">Account portal</h3>
+      <p class="auth-modal-sub">Sign in or create an account to manage your Amnox access.</p>
+    </div>
+    <div id="auth-slot" data-auth="ready" aria-live="polite">
+      <div id="authMessage" class="auth-msg" role="status" aria-live="polite" hidden></div>
+
+      <div id="authSignedOut" class="auth-view">
+        <div class="seg-ctl auth-tabs" role="tablist" aria-label="Account authentication mode">
+          <button type="button" class="on" id="tabSignIn" role="tab" aria-selected="true" data-mode="signin">Sign In</button>
+          <button type="button" id="tabSignUp" role="tab" aria-selected="false" data-mode="signup">Sign Up</button>
+        </div>
+
+        <form id="authForm" class="auth-form" novalidate>
+          <div class="auth-field">
+            <label for="authEmail">Email address</label>
+            <input id="authEmail" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+          </div>
+          <div class="auth-field">
+            <div class="auth-label-row">
+              <label for="authPassword">Password</label>
+              <button type="button" class="auth-link" id="forgotPasswordBtn">Forgot password?</button>
+            </div>
+            <div class="auth-input-wrap">
+              <input id="authPassword" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+              <button type="button" class="auth-eye-btn" aria-label="Show password" aria-pressed="false" data-target="authPassword">
+                <svg class="eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-field" id="authConfirmField" hidden>
+            <label for="authConfirmPassword">Confirm password</label>
+            <div class="auth-input-wrap">
+              <input id="authConfirmPassword" name="confirmPassword" type="password" placeholder="••••••••" autocomplete="new-password">
+              <button type="button" class="auth-eye-btn" aria-label="Show password" aria-pressed="false" data-target="authConfirmPassword">
+                <svg class="eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+              </button>
+            </div>
+            <p class="auth-field-error" id="authConfirmError" hidden>Passwords do not match.</p>
+          </div>
+
+          <ul class="auth-checklist" id="authPasswordChecklist" aria-label="Password requirements" hidden>
+            <li data-rule="minLen"><span class="auth-check-bubble" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2.5 6.2 5 8.7 9.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>At least 8 characters</span></li>
+            <li data-rule="upper"><span class="auth-check-bubble" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2.5 6.2 5 8.7 9.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>One uppercase letter (A-Z)</span></li>
+            <li data-rule="lower"><span class="auth-check-bubble" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2.5 6.2 5 8.7 9.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>One lowercase letter (a-z)</span></li>
+            <li data-rule="number"><span class="auth-check-bubble" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2.5 6.2 5 8.7 9.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>One number (0-9)</span></li>
+            <li data-rule="symbol"><span class="auth-check-bubble" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2.5 6.2 5 8.7 9.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>One symbol (!@#$%^&amp;* etc.)</span></li>
+          </ul>
+
+          <button type="submit" class="btn primary auth-submit" id="authSubmitBtn"><b>Sign In</b></button>
+        </form>
+
+        <div class="auth-divider"><span>or</span></div>
+
+        <button type="button" class="btn ghost auth-btn auth-google" id="googleAuthBtn">
+          <svg class="google-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"/>
+            <path fill="#34A853" d="M3.5 7.4l3.2 2.4C7.6 7.9 9.6 6.6 12 6.6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 8.3 2.4 5.1 4.5 3.5 7.4z"/>
+            <path fill="#FBBC05" d="M12 21.6c2.6 0 4.8-.9 6.4-2.4l-3-2.5c-.8.6-1.9 1-3.4 1-3.2 0-5.9-2.1-6.9-5l-3.2 2.5c1.6 3.8 5.4 6.4 10.1 6.4z"/>
+            <path fill="#4285F4" d="M21.2 12.2c0-.6-.1-1.1-.2-1.6H12v3.9h5.5c-.3 1.4-1.1 2.5-2.1 3.2l3 2.5c1.8-1.6 2.8-4.1 2.8-8z"/>
+          </svg>
+          <b>Continue with Google</b>
+        </button>
+      </div>
+
+      <form id="authForgotForm" class="auth-form auth-view" novalidate hidden>
+        <p class="auth-sub">Enter your account email and we will send you a password reset link.</p>
+        <div class="auth-field">
+          <label for="forgotEmail">Email address</label>
+          <input id="forgotEmail" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+        </div>
+        <button type="submit" class="btn primary auth-submit" id="forgotSubmitBtn"><b>Send Reset Link</b></button>
+        <button type="button" class="auth-link auth-back" id="forgotBackBtn">Back to Sign In</button>
+      </form>
+
+      <form id="authRecoveryForm" class="auth-form auth-view" novalidate hidden>
+        <p class="auth-sub">Choose a new password for your Amnox account.</p>
+        <div class="auth-field">
+          <label for="recoveryPassword">New password</label>
+          <div class="auth-input-wrap">
+            <input id="recoveryPassword" name="password" type="password" placeholder="••••••••" autocomplete="new-password" required>
+            <button type="button" class="auth-eye-btn" aria-label="Show password" aria-pressed="false" data-target="recoveryPassword">
+              <svg class="eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-closed" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+            </button>
+          </div>
+          <p class="auth-hint">Use at least 8 characters with uppercase, lowercase, a number, and a symbol.</p>
+        </div>
+        <div class="auth-field">
+          <label for="recoveryPasswordConfirm">Confirm new password</label>
+          <div class="auth-input-wrap">
+            <input id="recoveryPasswordConfirm" name="confirmPassword" type="password" placeholder="••••••••" autocomplete="new-password" required>
+            <button type="button" class="auth-eye-btn" aria-label="Show password" aria-pressed="false" data-target="recoveryPasswordConfirm">
+              <svg class="eye-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-closed" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="btn primary auth-submit" id="recoverySubmitBtn"><b>Update Password</b></button>
+      </form>
+
+      <div id="authSignedIn" class="auth-signed-in auth-view" hidden>
+        <div class="auth-user">
+          <img id="authAvatar" class="auth-avatar" alt="" width="48" height="48" referrerpolicy="no-referrer" hidden>
+          <div id="authAvatarFallback" class="auth-avatar-fallback" aria-hidden="true">A</div>
+          <div class="auth-user-meta">
+            <span class="auth-status-pill">Signed in</span>
+            <strong id="authUserName" class="auth-user-name" hidden></strong>
+            <span id="authUserEmail" class="auth-user-email"></span>
+          </div>
+        </div>
+        <button type="button" class="btn ghost auth-signout" id="signOutBtn"><b>Sign Out</b></button>
+      </div>
+    </div>
+  </div>
+</div>
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/extras.js" defer></script>
+<script src="js/extras2.js" defer></script>
+<script src="js/extras3.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="auth.js" defer></script>
+</body>
+</html>
