@@ -92,22 +92,6 @@
   <div class="scroll-cue">Scroll<i></i></div>
 </section>
 
-<section class="story" id="story" aria-label="From one long video to many clips">
-  <div class="pin">
-    <h2 class="story-title" id="stTitle">A long video.</h2>
-    <div class="stage">
-      <div class="st-video"><span>SOURCE VIDEO · 16:9</span><div class="scan"></div></div>
-      <div class="st-tl"><div class="tl-line"></div><i class="seg s1"></i><i class="seg s2"></i><i class="seg s3"></i></div>
-      <div class="st-clips">
-        <div class="clip k1"><b class="cap clean">Clean</b></div>
-        <div class="clip k2"><b class="cap hl"><mark>Highlighted</mark></b></div>
-        <div class="clip k3"><b class="cap min">minimal</b></div>
-      </div>
-    </div>
-    <p class="story-sub" id="stSub">Scroll to follow the moments.</p>
-  </div>
-</section>
-
 <section class="studio" id="studio" aria-label="Aspect ratio and pipeline studio">
   <div class="head"><h2 class="split">Aspect ratio &amp; pipeline studio.</h2><p>Switch formats in real time and watch the frame adapt. Four steps, local to your machine.</p></div>
   <div class="studio-grid">
@@ -361,6 +345,7 @@
           <button type="button" class="auth-link" id="authOtpResendBtn">Resend code</button>
           <button type="button" class="auth-link" id="authOtpBackBtn">Use a different email</button>
         </div>
+        <p class="auth-otp-note">You can enter the 6-digit code above, or click the <strong>Confirm Email Address</strong> link in the email from <strong>verify@amnoxautoclipper.com</strong>.</p>
       </form>
 
       <form id="authForgotForm" class="auth-form auth-view" novalidate hidden>
@@ -453,41 +438,6 @@
           <button type="submit" class="btn primary profile-save-btn" id="profileSaveNameBtn"><b>Save</b></button>
         </div>
       </form>
-
-      <div class="profile-section">
-        <div class="profile-sec-head">
-          <h4>Desktop Clipping Defaults</h4>
-          <span class="profile-sec-note">Saved for your workflow</span>
-        </div>
-        <div class="profile-pref-group">
-          <span class="profile-pref-label">Default Framing</span>
-          <div class="seg-ctl mini" id="profileFramingCtl" role="tablist" aria-label="Default clip framing">
-            <button type="button" class="on" data-framing="9:16">9:16</button>
-            <button type="button" data-framing="1:1">1:1</button>
-            <button type="button" data-framing="16:9">16:9</button>
-          </div>
-        </div>
-        <div class="profile-pref-group">
-          <span class="profile-pref-label">Caption Preset</span>
-          <div class="seg-ctl mini" id="profileCaptionCtl" role="tablist" aria-label="Default caption preset">
-            <button type="button" class="on" data-caption="clean">Clean</button>
-            <button type="button" data-caption="highlighted">Highlighted</button>
-            <button type="button" data-caption="minimal">Minimal</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="profile-section">
-        <div class="profile-sec-head">
-          <h4>Plan &amp; License</h4>
-          <span class="profile-plan-pill" id="profilePlanPill">Free Trial</span>
-        </div>
-        <p class="profile-plan-copy">3 free trial clips included. Upgrade to Weekly ($3), Monthly ($10), or Lifetime ($25) in the desktop app or via Kelviq.</p>
-        <div class="profile-license-actions">
-          <a class="btn ghost profile-link-btn" href="https://kelviq.com/amnox-license" target="_blank" rel="noopener"><b>Activate / Manage License (Kelviq)</b></a>
-          <a class="auth-link" href="#pricing" id="profileViewPricingLink">View pricing plans</a>
-        </div>
-      </div>
 
       <div class="profile-section">
         <div class="profile-sec-head">

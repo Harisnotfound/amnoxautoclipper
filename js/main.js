@@ -240,7 +240,7 @@ function watchdog(){if(isLite()||reduce)return;let bad=0,frames=0,t0=0,tries=0;
   function f(now){if(document.hidden||introLive()){t0=0;frames=0;return requestAnimationFrame(f)}
     if(!t0){t0=now;frames=0}frames++;
     if(now-t0>=2000){const fps=frames/((now-t0)/1000);t0=0;tries++;bad=fps<32?bad+1:Math.max(0,bad-1);
-      if(bad>=2){root.classList.add('lite');stopGL();staticStory();return}
+      if(bad>=2){root.classList.add('lite');stopGL();return}
       if(tries>=6)return}
     requestAnimationFrame(f)}
   requestAnimationFrame(f)}
@@ -250,32 +250,15 @@ function introLive(){return !!document.getElementById('intro')}
 function pruneEmpty(){
   $$('img[data-shot],.sc-img img,.shot img').forEach(im=>im.addEventListener('error',()=>{const f=im.closest('.shot,.sc-img');f&&(f.hidden=true)}));
   $$('main>section').forEach(el=>{
-    if(el.id==='story'||el.classList.contains('marquee'))return;
+    if(el.classList.contains('marquee'))return;
     const hasContent=el.textContent.trim().length>0||el.querySelector('img,video,canvas,svg,input,button,iframe');
     if(!hasContent)el.hidden=true;
   });
 }
 onPageLoad(()=>{
   pruneEmpty();
-  initStory();
   setInd(links[0]);
   const idle=window.requestIdleCallback||(f=>setTimeout(f,400));
   idle(()=>{loadVideo();loadGL();watchdog()},{timeout:2500});
 });
-/* ---------- story ScrollTrigger demo ---------- */
-let storyTL=null;
-function staticStory(){root.classList.add('nogsap');try{storyTL&&storyTL.scrollTrigger&&storyTL.scrollTrigger.kill();storyTL&&storyTL.revert()}catch(e){}storyTL=null}
-function initStory(){
-  const titles=[[0,'A long video.','Scroll to follow the moments.'],[.25,'Find the moments.','The timeline highlights the moments worth keeping.'],[.5,'Frame each one.','Shape each moment into a short clip.'],[.75,'Style the captions.','Clean, highlighted or minimal.']];
-  if(isLite()||!window.gsap||!window.ScrollTrigger){root.classList.add('nogsap');const T=$('#stTitle');if(T)T.textContent='From one video to many clips.';const S=$('#stSub');if(S)S.textContent='Clean, highlighted or minimal captions.';return}
-  gsap.registerPlugin(window.ScrollTrigger);const T=$('#stTitle'),S=$('#stSub');let cur=-1;
-  gsap.set('.clip',{scale:.6,y:50});
-  const tl=storyTL=gsap.timeline({defaults:{ease:'power2.inOut'},scrollTrigger:{trigger:'#story',start:'top top',end:'bottom bottom',scrub:.6,
-    onUpdate:s=>{let k=0;titles.forEach((t,i)=>{if(s.progress>=t[0])k=i});if(k!==cur){cur=k;if(T)T.textContent=titles[k][1];if(S)S.textContent=titles[k][2]}}}});
-  tl.to('.st-video',{scale:.62,y:-95,duration:1})
-    .to('.st-tl',{opacity:1,duration:.4},.7)
-    .to('.seg',{opacity:1,stagger:.2,duration:.4},1)
-    .to('.st-video',{opacity:0,scale:.4,duration:.8},2).to('.st-tl',{opacity:0,y:30,duration:.8},2)
-    .to('.clip',{opacity:1,scale:1,y:0,stagger:.25,duration:.9},2.1).to({},{duration:.6});
-}
 })();

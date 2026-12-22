@@ -88,10 +88,7 @@
   const profileNameForm = $('profileNameForm');
   const profileDisplayName = $('profileDisplayName');
   const profileSaveNameBtn = $('profileSaveNameBtn');
-  const profileFramingCtl = $('profileFramingCtl');
-  const profileCaptionCtl = $('profileCaptionCtl');
   const profileResetPasswordBtn = $('profileResetPasswordBtn');
-  const profileViewPricingLink = $('profileViewPricingLink');
   const drawerSignOutBtn = $('drawerSignOutBtn');
 
   let authMode = 'signin';
@@ -187,9 +184,6 @@
   }
   if (profileDrawerClose) profileDrawerClose.addEventListener('click', closeProfileDrawer);
   if (profileDrawerBackdrop) profileDrawerBackdrop.addEventListener('click', closeProfileDrawer);
-  if (profileViewPricingLink) {
-    profileViewPricingLink.addEventListener('click', () => closeProfileDrawer());
-  }
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -374,32 +368,6 @@
     }
   }
 
-  function loadUserPrefs(user) {
-    const defaults = { framing: '9:16', caption: 'clean' };
-    if (!user) return defaults;
-    const meta = user.user_metadata || {};
-    let stored = {};
-    try {
-      const raw = window.localStorage.getItem(`amnox_prefs_${user.id}`);
-      if (raw) stored = JSON.parse(raw);
-    } catch (e) {}
-    return {
-      framing: stored.framing || meta.default_framing || defaults.framing,
-      caption: stored.caption || meta.default_caption || defaults.caption
-    };
-  }
-
-  function saveUserPrefs(user, patch) {
-    if (!user) return;
-    const next = Object.assign(loadUserPrefs(user), patch);
-    try {
-      window.localStorage.setItem(`amnox_prefs_${user.id}`, JSON.stringify(next));
-    } catch (e) {}
-    supabase.auth.updateUser({
-      data: { default_framing: next.framing, default_caption: next.caption }
-    }).catch(() => {});
-  }
-
   function renderNavUser(user) {
     if (!navUserWrap) return;
     if (!user) {
@@ -441,18 +409,6 @@
     }
     if (drawerProviderBadge) {
       drawerProviderBadge.textContent = isGoogle ? 'Google Connected' : 'Email & Password';
-    }
-
-    const prefs = loadUserPrefs(user);
-    if (profileFramingCtl) {
-      profileFramingCtl.querySelectorAll('button').forEach((b) => {
-        b.classList.toggle('on', b.dataset.framing === prefs.framing);
-      });
-    }
-    if (profileCaptionCtl) {
-      profileCaptionCtl.querySelectorAll('button').forEach((b) => {
-        b.classList.toggle('on', b.dataset.caption === prefs.caption);
-      });
     }
   }
 
@@ -589,7 +545,13 @@
       isSubmitting = true;
       setButtonLoading(authSubmitBtn, true, 'Creating account…', 'Create Account');
       try {
-        const { data, error } = await supabase.auth.signUp({ email, password });
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: window.location.origin + '/'
+          }
+        });
 
         if (error) {
           showMessage(error.message || 'Could not create your account.');
@@ -868,26 +830,6 @@
     });
   }
 
-  if (profileFramingCtl) {
-    profileFramingCtl.addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-framing]');
-      if (!btn || !currentUser) return;
-      profileFramingCtl.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === btn));
-      saveUserPrefs(currentUser, { framing: btn.dataset.framing });
-      showProfileMessage(`Default framing set to ${btn.dataset.framing}.`, 'success');
-    });
-  }
-
-  if (profileCaptionCtl) {
-    profileCaptionCtl.addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-caption]');
-      if (!btn || !currentUser) return;
-      profileCaptionCtl.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === btn));
-      saveUserPrefs(currentUser, { caption: btn.dataset.caption });
-      showProfileMessage(`Default caption preset set to ${btn.textContent}.`, 'success');
-    });
-  }
-
   if (profileResetPasswordBtn) {
     profileResetPasswordBtn.addEventListener('click', async () => {
       if (!currentUser?.email) return;
@@ -1010,6 +952,9 @@
 
     if (event === 'SIGNED_OUT') {
       isRecoveryMode = false;
+      if (otpForm && !otpForm.hidden) {
+        return;
+      }
       syncSessionUI(null);
       return;
     }
