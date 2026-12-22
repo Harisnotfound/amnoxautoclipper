@@ -11,6 +11,7 @@ function amnoxTrack(name,data){try{const detail=Object.assign({name,ts:Date.now(
 window.amnoxTrack=amnoxTrack;
 const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches;
 const isLite=()=>root.classList.contains('lite');
+const onPageLoad=fn=>{if(document.readyState==='complete')fn();else addEventListener('load',fn,{once:true})};
 const yearEl=$('#year');if(yearEl)yearEl.textContent=new Date().getFullYear();
 
 /* ---------- intro (short + skippable) ---------- */
@@ -25,18 +26,39 @@ if(intro){
   let seen=false;try{seen=sessionStorage.getItem('amnoxIntro')==='1';sessionStorage.setItem('amnoxIntro','1')}catch(e){}
   setTimeout(endIntro,reduce||seen?50:(isLite()?1100:2300));
 }else{revealInit()}
-/* failsafe: never let content stay hidden — force reveal after 3s no matter what */
-setTimeout(()=>$$('.rv,.split').forEach(el=>el.classList.add('in')),3000);
+/* failsafe: never let content stay hidden — force reveal after 2.2s no matter what */
+setTimeout(()=>$$('.rv,.split,.steps').forEach(el=>el.classList.add('in')),2200);
 
 /* ---------- split headings into masked words ---------- */
 function splitNode(n,ctr){[...n.childNodes].forEach(c=>{
   if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(' ');return}
     const w=document.createElement('span');w.className='w';const i=document.createElement('i');i.textContent=t;i.style.transitionDelay=(ctr.n++*50)+'ms';w.append(i);f.append(w)});c.replaceWith(f)}
   else if(c.nodeType===1&&c.tagName!=='BR')splitNode(c,ctr)})}
-$$('.split').forEach(el=>splitNode(el,{n:0}));
+$$('.split').forEach(el=>{if(el.dataset.splitDone)return;el.dataset.splitDone='1';splitNode(el,{n:0})});
 $$('.card,.step,.pc,.showcase,.studio-grid,.head p,.download .lead,.download .btn,.download .fine,.trial-callout').forEach(el=>el.classList.add('rv'));
-function revealInit(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-  $$('.rv,.split,.steps').forEach(el=>io.observe(el))}
+let revealDone=false;
+function revealVisible(){
+  const vh=window.innerHeight||document.documentElement.clientHeight;
+  $$('.rv,.split,.steps').forEach(el=>{
+    if(el.classList.contains('in'))return;
+    const r=el.getBoundingClientRect();
+    if(r.top<=vh*0.98)el.classList.add('in');
+  });
+}
+function revealInit(){
+  if(revealDone)return;revealDone=true;
+  revealVisible();
+  if('IntersectionObserver'in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+    }),{threshold:0.01,rootMargin:'0px 0px -24px 0px'});
+    $$('.rv,.split,.steps').forEach(el=>{if(!el.classList.contains('in'))io.observe(el)});
+  }else{
+    $$('.rv,.split,.steps').forEach(el=>el.classList.add('in'));
+  }
+  addEventListener('scroll',revealVisible,{passive:true});
+  onPageLoad(revealVisible);
+}
 
 /* ---------- nav ---------- */
 const nav=$('#navlinks'),menu=$('#menu');
@@ -211,7 +233,7 @@ function loadVideo(){const v=$('.bg-video');if(!v)return;const sd=(navigator.con
 
 /* ---------- pause CSS animations of off-screen sections ---------- */
 if('IntersectionObserver'in window){const aio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'120px 0px'});
-  const watch=()=>$$('main>section,.footer').forEach(el=>aio.observe(el));watch();addEventListener('load',()=>setTimeout(watch,800))}
+  const watch=()=>$$('main>section,.footer').forEach(el=>aio.observe(el));watch();onPageLoad(()=>setTimeout(watch,400))}
 
 /* ---------- FPS watchdog: switch to lite mode if the device struggles ---------- */
 function watchdog(){if(isLite()||reduce)return;let bad=0,frames=0,t0=0,tries=0;
@@ -233,7 +255,7 @@ function pruneEmpty(){
     if(!hasContent)el.hidden=true;
   });
 }
-addEventListener('load',()=>{
+onPageLoad(()=>{
   pruneEmpty();
   initStory();
   setInd(links[0]);

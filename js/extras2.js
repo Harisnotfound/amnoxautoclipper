@@ -35,9 +35,13 @@ if(fine&&!L){
   });
 }
 
+const onPageLoad=fn=>{if(document.readyState==='complete')fn();else addEventListener('load',fn,{once:true})};
+let entered=false,gsapRegistered=false;
 /* ---------- entrance choreography (GSAP, under 700ms for headline+CTA) ---------- */
 function enter(){
+  if(entered)return;
   const g=window.gsap;if(!g||!window.ScrollTrigger)return;
+  entered=true;
   if(L){
     const tl=g.timeline({defaults:{ease:'power3.out'}});
     tl.from('.nav',{opacity:0,duration:.6})
@@ -58,11 +62,14 @@ function enter(){
     .from('.badge',{scale:0,rotate:-180,opacity:0,duration:1,ease:'back.out(1.6)'},1.05)
     .from('.rail a',{scale:0,stagger:.06,duration:.4},1.2);
 }
-let tries=0;const w=setInterval(()=>{tries++;if(!$('#intro')||tries>80){clearInterval(w);if(window.gsap)enter();else addEventListener('load',enter)}},100);
+let tries=0;
+if(!$('#intro')&&window.gsap&&window.ScrollTrigger){enter()}
+else{const w=setInterval(()=>{tries++;if((!$('#intro')&&window.gsap&&window.ScrollTrigger)||tries>80){clearInterval(w);if(window.gsap)enter();else onPageLoad(enter)}},100)}
 
 /* ---------- GSAP scroll choreographies ---------- */
 function registerGsap(){
-  if(!window.gsap||!window.ScrollTrigger)return;
+  if(gsapRegistered||!window.gsap||!window.ScrollTrigger)return;
+  gsapRegistered=true;
   const g=window.gsap,ST=window.ScrollTrigger;
   g.registerPlugin(ST);
   const sc=(t,o={})=>({trigger:t,start:'top 85%',toggleActions:'play none none reverse',...o});
@@ -102,15 +109,16 @@ function registerGsap(){
   $$('.btn').forEach(b=>b.addEventListener('pointerdown',e=>{const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';const z=Math.max(r.width,r.height);s.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;b.append(s);setTimeout(()=>s.remove(),750)}));
 }
 function registerGsapLite(){
-  if(!window.gsap||!window.ScrollTrigger)return;
+  if(gsapRegistered||!window.gsap||!window.ScrollTrigger)return;
+  gsapRegistered=true;
   const g=window.gsap,ST=window.ScrollTrigger;g.registerPlugin(ST);
   g.to('.mw',{opacity:1,stagger:.12,ease:'none',scrollTrigger:{trigger:'#manifesto',start:'top 80%',end:'bottom 60%',scrub:true}});
   $$('.price').forEach(p=>{const n=parseInt(p.firstChild.nodeValue.replace('$',''),10),o={v:0};
     g.to(o,{v:n,duration:1.1,ease:'power2.out',onUpdate:()=>p.firstChild.nodeValue='$'+Math.round(o.v),scrollTrigger:{trigger:p,start:'top 92%',toggleActions:'play none none none'}})});
   setTimeout(()=>ST.refresh(),600);
 }
-addEventListener('load',()=>{
+onPageLoad(()=>{
   if(L)registerGsapLite();else registerGsap();
-  if(window.ScrollTrigger)setTimeout(()=>window.ScrollTrigger.refresh(),700);
+  if(window.ScrollTrigger)setTimeout(()=>window.ScrollTrigger.refresh(),500);
 });
 })();

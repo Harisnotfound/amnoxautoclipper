@@ -24,12 +24,13 @@ rail.innerHTML=ids.map(i=>`<a href="#${i[0]}" data-l="${i[1]}" aria-label="${i[1
 const sh=document.createElement('div');sh.className='shapes';sh.setAttribute('aria-hidden','true');if(!L)document.body.prepend(sh);
 const kinds=['ci','sq','tr'];
 for(let i=0;i<(L?0:9);i++){const e=document.createElement('i');e.className='shp '+kinds[i%3];const s=40+Math.random()*120;e.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*92}%;top:${i*7+Math.random()*6}%`;e.dataset.sp=(.3+Math.random()*1.2).toFixed(2);sh.append(e)}
+const onPageLoad=fn=>{if(document.readyState==='complete')fn();else addEventListener('load',fn,{once:true})};
 function fit(){if(!L&&sh)sh.style.height=document.documentElement.scrollHeight+'px'}
-addEventListener('load',fit);addEventListener('resize',fit);
+onPageLoad(fit);addEventListener('resize',fit);
 
 /* no-GSAP fallback: if GSAP never arrived, make injected content visible
    so nothing (buttons included) stays stuck invisible. */
-addEventListener('load',()=>{setTimeout(()=>{
+onPageLoad(()=>{setTimeout(()=>{
   if(window.gsap&&window.ScrollTrigger)return;
   $$('#manifesto .mw').forEach(w=>{w.style.opacity=1;w.style.transform='none'});
 },1500)});

@@ -38,15 +38,12 @@
       <button type="button" class="nav-cta magnetic" id="navSignUpBtn" data-open-auth="signup">Sign up - It's FREE</button>
     </div>
     <div class="nav-user-wrap" id="navUserWrap" hidden>
-      <button type="button" class="nav-user-pill" id="navUserPill" aria-haspopup="menu" aria-expanded="false">
+      <button type="button" class="nav-user-pill" id="navUserPill" aria-haspopup="dialog" aria-expanded="false" aria-controls="profileDrawer">
         <img id="navUserAvatar" class="nav-user-avatar" alt="" width="24" height="24" referrerpolicy="no-referrer" hidden>
         <span id="navUserFallback" class="nav-user-fallback" aria-hidden="true">A</span>
         <span id="navUserEmail" class="nav-user-email"></span>
         <svg class="nav-user-caret" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <div class="nav-user-menu" id="navUserMenu" role="menu" hidden>
-        <button type="button" class="nav-user-menu-item" id="navSignOutBtn" role="menuitem">Sign Out</button>
-      </div>
     </div>
   </div>
   <button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
@@ -353,6 +350,19 @@
         </button>
       </div>
 
+      <form id="authOtpForm" class="auth-form auth-view" novalidate hidden>
+        <p class="auth-sub">Enter the 6-digit verification code sent from <strong>verify@amnoxautoclipper.com</strong> to <strong id="authOtpEmailDisplay"></strong>.</p>
+        <div class="auth-field">
+          <label for="authOtpInput">6-digit verification code</label>
+          <input id="authOtpInput" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" class="auth-otp-input" required>
+        </div>
+        <button type="submit" class="btn primary auth-submit" id="authOtpSubmitBtn"><b>Verify &amp; Create Account</b></button>
+        <div class="auth-otp-actions">
+          <button type="button" class="auth-link" id="authOtpResendBtn">Resend code</button>
+          <button type="button" class="auth-link" id="authOtpBackBtn">Use a different email</button>
+        </div>
+      </form>
+
       <form id="authForgotForm" class="auth-form auth-view" novalidate hidden>
         <p class="auth-sub">Enter your account email and we will send you a password reset link.</p>
         <div class="auth-field">
@@ -403,6 +413,95 @@
       </div>
     </div>
   </div>
+</div>
+
+<div class="drawer" id="profileDrawer" role="dialog" aria-modal="true" aria-labelledby="profileDrawerTitle" aria-hidden="true">
+  <div class="drawer-back" id="profileDrawerBackdrop"></div>
+  <aside class="drawer-panel">
+    <div class="drawer-head">
+      <div>
+        <span class="drawer-eyebrow">Amnox Account</span>
+        <h3 id="profileDrawerTitle">Profile &amp; Settings</h3>
+      </div>
+      <button type="button" class="m-x drawer-close" id="profileDrawerClose" aria-label="Close">×</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="profileMessage" class="auth-msg" role="status" aria-live="polite" hidden></div>
+
+      <div class="profile-hero-card">
+        <img id="drawerAvatar" class="auth-avatar" alt="" width="52" height="52" referrerpolicy="no-referrer" hidden>
+        <div id="drawerAvatarFallback" class="auth-avatar-fallback" aria-hidden="true">A</div>
+        <div class="profile-hero-meta">
+          <strong id="drawerHeroName" class="profile-hero-name">Amnox User</strong>
+          <span id="drawerHeroEmail" class="profile-hero-email"></span>
+          <div class="profile-badges">
+            <span id="drawerVerifyBadge" class="profile-badge is-verified">Verified</span>
+            <span id="drawerProviderBadge" class="profile-badge">Email</span>
+          </div>
+        </div>
+      </div>
+
+      <form id="profileNameForm" class="profile-section" novalidate>
+        <div class="profile-sec-head">
+          <h4>Display Name</h4>
+          <span class="profile-sec-note">Synced to your Amnox profile</span>
+        </div>
+        <div class="profile-name-row">
+          <label class="sr-only" for="profileDisplayName">Display name</label>
+          <input id="profileDisplayName" type="text" maxlength="60" placeholder="Your name">
+          <button type="submit" class="btn primary profile-save-btn" id="profileSaveNameBtn"><b>Save</b></button>
+        </div>
+      </form>
+
+      <div class="profile-section">
+        <div class="profile-sec-head">
+          <h4>Desktop Clipping Defaults</h4>
+          <span class="profile-sec-note">Saved for your workflow</span>
+        </div>
+        <div class="profile-pref-group">
+          <span class="profile-pref-label">Default Framing</span>
+          <div class="seg-ctl mini" id="profileFramingCtl" role="tablist" aria-label="Default clip framing">
+            <button type="button" class="on" data-framing="9:16">9:16</button>
+            <button type="button" data-framing="1:1">1:1</button>
+            <button type="button" data-framing="16:9">16:9</button>
+          </div>
+        </div>
+        <div class="profile-pref-group">
+          <span class="profile-pref-label">Caption Preset</span>
+          <div class="seg-ctl mini" id="profileCaptionCtl" role="tablist" aria-label="Default caption preset">
+            <button type="button" class="on" data-caption="clean">Clean</button>
+            <button type="button" data-caption="highlighted">Highlighted</button>
+            <button type="button" data-caption="minimal">Minimal</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-section">
+        <div class="profile-sec-head">
+          <h4>Plan &amp; License</h4>
+          <span class="profile-plan-pill" id="profilePlanPill">Free Trial</span>
+        </div>
+        <p class="profile-plan-copy">3 free trial clips included. Upgrade to Weekly ($3), Monthly ($10), or Lifetime ($25) in the desktop app or via Kelviq.</p>
+        <div class="profile-license-actions">
+          <a class="btn ghost profile-link-btn" href="https://kelviq.com/amnox-license" target="_blank" rel="noopener"><b>Activate / Manage License (Kelviq)</b></a>
+          <a class="auth-link" href="#pricing" id="profileViewPricingLink">View pricing plans</a>
+        </div>
+      </div>
+
+      <div class="profile-section">
+        <div class="profile-sec-head">
+          <h4>Security</h4>
+          <span class="profile-sec-note">Password &amp; recovery</span>
+        </div>
+        <button type="button" class="btn ghost profile-reset-btn" id="profileResetPasswordBtn"><b>Send Password Reset Email</b></button>
+      </div>
+    </div>
+
+    <div class="drawer-foot">
+      <button type="button" class="btn ghost auth-signout" id="drawerSignOutBtn"><b>Sign Out</b></button>
+    </div>
+  </aside>
 </div>
 <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
 
